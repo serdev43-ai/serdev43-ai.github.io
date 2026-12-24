@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Serhij Antonyuk: data engineering projects</title>
-<meta name="description" content="Three data engineering projects, each with a live demo and public code: job-market trends, Ukrainian public procurement, and a GitHub events lakehouse.">
+<title>Serhij Antonyuk: data engineering and AI automation projects</title>
+<meta name="description" content="Eight projects with public code: three in data engineering with live demos, and five in AI automation, from lead triage and invoices to a support agent and the server they run on.">
 <link rel="canonical" href="https://serdev43-ai.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://serdev43-ai.github.io/">
-<meta property="og:title" content="Serhij Antonyuk: data engineering projects">
-<meta property="og:description" content="Three data engineering projects, each with a live demo and public code.">
+<meta property="og:title" content="Serhij Antonyuk: data engineering and AI automation projects">
+<meta property="og:description" content="Three data engineering projects with live demos and five AI automation projects, all with public code.">
 <meta property="og:image" content="https://serdev43-ai.github.io/img/share.png">
 <meta property="og:image:alt" content="jobpulse dashboard: the most requested skills in Data and AI vacancies">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,11 @@ article {
   display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
   border: 1px solid var(--line); border-radius: 8px; background: #fff;
 }
-h2 { margin: 0 0 10px; font-size: 1.75rem; line-height: 1.15; letter-spacing: -.02em; }
+h3 { margin: 0 0 10px; font-size: 1.75rem; line-height: 1.15; letter-spacing: -.02em; }
+.group { padding: 40px 0 28px; border-top: 1px solid var(--line); scroll-margin-top: 8px; }
+.group h2 { margin: 0; font-size: 2.25rem; line-height: 1.1; letter-spacing: -.02em; }
+.group p { margin: 10px 0 0; max-width: 40em; color: var(--soft); text-wrap: pretty; }
+header nav { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 24px; font-weight: 650; }
 article p { margin: 0 0 14px; text-wrap: pretty; }
 .points { margin: 0 0 22px; padding-left: 1.1em; }
 .points li { margin-bottom: 8px; }
@@ -94,14 +98,22 @@ footer p { margin: 0; }
 <div class="wrap">
 <header>
   <h1>Serhij Antonyuk</h1>
-  <p>Three data engineering projects on real public data. Each one has a demo to click through and all of its code on GitHub.</p>
+  <p>Data pipelines on real public data, and AI automation for everyday business work. All of the code is on GitHub.</p>
+  <nav aria-label="Projects">
+    <a href="#data-engineering">Data engineering: 3 projects</a>
+    <a href="#ai-automation">AI automation: 5 projects</a>
+  </nav>
 </header>
 
 <main>
+<div class="group" id="data-engineering">
+  <h2>Data engineering</h2>
+  <p>Three projects on real public data. Each one has a demo to click through.</p>
+</div>
 <article id="jobpulse">
   <a class="shot" href="https://serdev43-ai.github.io/jobpulse/"><img src="img/jobpulse.webp" width="1280" height="720" alt="jobpulse demo: bar chart of the most requested skills, led by Python with 108 vacancies and SQL with 94"></a>
   <div>
-    <h2>jobpulse</h2>
+    <h3>jobpulse</h3>
     <p>Which skills do Data and AI employers in Ukraine and EU-remote ask for? jobpulse collects vacancies from five public sources, tracks skills by week and answers questions with links to the original postings.</p>
     <ul class="points">
       <li>Search combines full text and vectors, and answers cite the vacancies they use.</li>
@@ -124,7 +136,7 @@ footer p { margin: 0; }
 <article id="prozorro-spend-analytics">
   <a class="shot" href="https://serdev43-ai.github.io/prozorro-spend-analytics/"><img src="img/prozorro.webp" width="1000" height="562" loading="lazy" alt="Prozorro dashboard, Competition page: 2.09 valid bids per lot, 55.8% of lots with a single bid"></a>
   <div>
-    <h2>Prozorro Spend Analytics</h2>
+    <h3>Prozorro Spend Analytics</h3>
     <p>Who buys what from whom in Ukrainian public procurement, and how competitive is it? This batch pipeline turns the Prozorro tender feed into a star schema and a ten-page dashboard.</p>
     <ul class="points">
       <li>In the sample, 83.1% of tenders used a non-competitive procedure.</li>
@@ -147,7 +159,7 @@ footer p { margin: 0; }
 <article id="gha-lakehouse">
   <a class="shot" href="https://serdev43-ai.github.io/gha-lakehouse/"><img src="img/gha-lakehouse.webp" width="1100" height="619" loading="lazy" alt="gha-lakehouse site, Time to merge page: 54.3% of timed pull requests were merged in under a minute"></a>
   <div>
-    <h2>gha-lakehouse</h2>
+    <h3>gha-lakehouse</h3>
     <p>Which open-source projects are active, and which depend on one person? A lakehouse on Databricks Free Edition turns GitHub's public event history into tables that answer seven such questions.</p>
     <ul class="points">
       <li>One week at a 5% sample is 1,098,991 events, with the same count in every layer and all 61 blocking checks passed.</li>
@@ -164,6 +176,125 @@ footer p { margin: 0; }
     <li><b>Auto Loader, Delta Lake</b><span>bronze and silver</span></li>
     <li><b>PySpark</b><span>gold star schema, quality gates</span></li>
     <li><b>Databricks, React</b><span>dashboard and static site</span></li>
+  </ol>
+</article>
+
+<div class="group" id="ai-automation">
+  <h2>AI automation</h2>
+  <p>Five projects that take routine work off a small team. Each one starts on a laptop with <code>docker compose up</code>, on demo data and without paid keys.</p>
+</div>
+<article id="lead-triage">
+  <a class="shot" href="https://github.com/serdev43-ai/lead-triage"><img src="img/lead-triage.webp" width="1280" height="720" loading="lazy" alt="Lead list with one lead open: its category, urgency and the reply that was sent"></a>
+  <div>
+    <h3>Lead Triage</h3>
+    <p>Requests from a website form, email and Telegram land in one list. An LLM sorts them, the client gets a reply in their own language, and a manager is alerted only when something is urgent.</p>
+    <ul class="points">
+      <li>A lead is saved before the model sees it. If the API is down, the job is retried and then passed to a person.</li>
+      <li>An email or phone number that is not in the message is rejected as invented. The same process is also built in n8n, with a comparison of both ways.</li>
+    </ul>
+    <div class="links">
+      <a class="main" href="https://github.com/serdev43-ai/lead-triage" aria-label="Code of Lead Triage on GitHub">Code</a>
+      <a href="https://github.com/serdev43-ai/lead-triage#run-it" aria-label="How to run Lead Triage">Run it</a>
+    </div>
+    <p class="note">By default a rule-based mock replaces the LLM. Classification quality on real requests has not been measured yet.</p>
+  </div>
+  <ol class="flow" aria-label="How Lead Triage works">
+    <li><b>Form, email, Telegram</b><span>stored, then deduplicated</span></li>
+    <li><b>Redis queue</b><span>retries, nothing lost</span></li>
+    <li><b>LLM + JSON schema</b><span>checked by rules in code</span></li>
+    <li><b>Laravel, Vue</b><span>reply, alert, panel</span></li>
+  </ol>
+</article>
+
+<article id="invoice-processing">
+  <a class="shot" href="https://github.com/serdev43-ai/invoice-processing"><img src="img/invoice-processing.webp" width="1280" height="720" loading="lazy" alt="Review screen: the invoice on the left, extracted fields and checks on the right"></a>
+  <div>
+    <h3>Invoice Processing</h3>
+    <p>An invoice arrives as a PDF, a phone photo or an email. The service reads it, checks the arithmetic and asks a person only where something is doubtful.</p>
+    <ul class="points">
+      <li>Confidence comes from facts, not from the model: is the value in the document, how well was it read, do the sums agree.</li>
+      <li>On 20 synthetic documents 98.4% of values were right, and no document with a wrong value was marked as ready.</li>
+    </ul>
+    <div class="links">
+      <a class="main" href="https://github.com/serdev43-ai/invoice-processing" aria-label="Code of Invoice Processing on GitHub">Code</a>
+      <a href="https://github.com/serdev43-ai/invoice-processing#run-it" aria-label="How to run Invoice Processing">Run it</a>
+    </div>
+    <p class="note">The result is for the free rules, which were tuned on the same set. The mode with Claude has not been measured yet.</p>
+  </div>
+  <ol class="flow" aria-label="How Invoice Processing works">
+    <li><b>PDF, photo, email</b><span>photos are straightened</span></li>
+    <li><b>Tesseract OCR</b><span>text and its quality</span></li>
+    <li><b>LLM + checks in code</b><span>sums, VAT, evidence</span></li>
+    <li><b>FastAPI, Vue</b><span>review, CSV, Google Sheets</span></li>
+  </ol>
+</article>
+
+<article id="job-market-analytics">
+  <a class="shot" href="https://github.com/serdev43-ai/job-market-analytics"><img src="img/job-market-analytics.webp" width="1280" height="720" loading="lazy" alt="Dashboard with demand for skills, directions and pay in IT job postings"></a>
+  <div>
+    <h3>Job Market Analytics</h3>
+    <p>Every morning a pipeline collects IT job postings, lets an LLM read them and turns free text into numbers: skills in demand, growing directions and pay by level.</p>
+    <ul class="points">
+      <li>The model has to prove its answer: a skill or salary that is not in the text is removed. The same text is never paid for twice.</li>
+      <li>On 24 postings with traps the free rules got 80.8% of fields right, against 99.3% on ordinary ones. That gap is the reason to use an LLM.</li>
+    </ul>
+    <div class="links">
+      <a class="main" href="https://github.com/serdev43-ai/job-market-analytics" aria-label="Code of Job Market Analytics on GitHub">Code</a>
+      <a href="https://github.com/serdev43-ai/job-market-analytics#run-it" aria-label="How to run Job Market Analytics">Run it</a>
+    </div>
+    <p class="note">The demo runs on 1,286 fictional postings in the format of the real APIs. The mode with Claude has not been measured yet.</p>
+  </div>
+  <ol class="flow" aria-label="How Job Market Analytics works">
+    <li><b>Three job APIs</b><span>loaded with dlt</span></li>
+    <li><b>dbt</b><span>one format, no duplicates</span></li>
+    <li><b>LLM + JSON schema</b><span>only new texts, cached</span></li>
+    <li><b>Dagster, Vue</b><span>checks, alerts, dashboard</span></li>
+  </ol>
+</article>
+
+<article id="support-agent">
+  <a class="shot" href="https://github.com/serdev43-ai/support-agent"><img src="img/support-agent.webp" width="1280" height="720" loading="lazy" alt="A demo shop with the support chat open: an answer with a link to its source and an order status"></a>
+  <div>
+    <h3>Support Agent</h3>
+    <p>The agent answers customers on a website and in Telegram from the company's own articles. When there is no source, it hands the conversation to a person with a short summary.</p>
+    <ul class="points">
+      <li>No source, no answer. The agent has four harmless tools, so nobody can talk it into a refund.</li>
+      <li>In a 30-question test the free rules gave the right outcome in 25. Tests also assume that the model is hijacked and check that no data leaks.</li>
+    </ul>
+    <div class="links">
+      <a class="main" href="https://github.com/serdev43-ai/support-agent" aria-label="Code of Support Agent on GitHub">Code</a>
+      <a href="https://github.com/serdev43-ai/support-agent#run-it" aria-label="How to run Support Agent">Run it</a>
+    </div>
+    <p class="note">The shop is fictional and simple rules replace the LLM by default. The mode with Claude has not been measured yet.</p>
+  </div>
+  <ol class="flow" aria-label="How Support Agent works">
+    <li><b>Widget, Telegram</b><span>one queue in PostgreSQL</span></li>
+    <li><b>pgvector + word search</b><span>articles, PDF, FAQ</span></li>
+    <li><b>Agent with four tools</b><span>sources attached by code</span></li>
+    <li><b>Fastify, Vue</b><span>answer or an operator</span></li>
+  </ol>
+</article>
+
+<article id="production-infra">
+  <a class="shot" href="https://github.com/serdev43-ai/production-infra"><img src="img/production-infra.webp" width="1280" height="720" loading="lazy" alt="Grafana dashboard: sites, alerts, memory, requests, versions and verified backups"></a>
+  <div>
+    <h3>Production Infra</h3>
+    <p>One server that runs the four projects above: HTTPS, releases without downtime, rollback, monitoring, explained alerts and backups that are proven to restore. All of it is code.</p>
+    <ul class="points">
+      <li>200 switches between versions under load: 23,659 requests, none lost.</li>
+      <li>A backup counts only after it has been restored into an empty database and compared table by table.</li>
+    </ul>
+    <div class="links">
+      <a class="main" href="https://github.com/serdev43-ai/production-infra" aria-label="Code of Production Infra on GitHub">Code</a>
+      <a href="https://github.com/serdev43-ai/production-infra#try-it-on-a-laptop" aria-label="How to run Production Infra">Run it</a>
+    </div>
+    <p class="note">Tested on a local stand and in GitHub Actions. It has not been deployed to a cloud server yet.</p>
+  </div>
+  <ol class="flow" aria-label="How Production Infra works">
+    <li><b>GitHub Actions</b><span>tests, images</span></li>
+    <li><b>Terraform, Ansible</b><span>server from code</span></li>
+    <li><b>Docker, Caddy</b><span>two versions side by side</span></li>
+    <li><b>Prometheus, Loki, Grafana</b><span>alerts with a probable cause</span></li>
   </ol>
 </article>
 </main>
