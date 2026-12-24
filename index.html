@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Serhij Antonyuk: data engineering and AI automation projects</title>
-<meta name="description" content="Eight projects with public code: three in data engineering with live demos, and five in AI automation, from lead triage and invoices to a support agent and the server they run on.">
+<meta name="description" content="Eight projects with public code: three in data engineering and five in AI automation, all with live demos, from lead triage and invoices to a support agent and the server they run on.">
 <link rel="canonical" href="https://serdev43-ai.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://serdev43-ai.github.io/">
 <meta property="og:title" content="Serhij Antonyuk: data engineering and AI automation projects">
-<meta property="og:description" content="Three data engineering projects with live demos and five AI automation projects, all with public code.">
+<meta property="og:description" content="Three data engineering and five AI automation projects, all with live demos and public code.">
 <meta property="og:image" content="https://serdev43-ai.github.io/img/share.png">
 <meta property="og:image:alt" content="jobpulse dashboard: the most requested skills in Data and AI vacancies">
 <meta name="twitter:card" content="summary_large_image">
@@ -181,10 +181,10 @@ footer p { margin: 0; }
 
 <div class="group" id="ai-automation">
   <h2>AI automation</h2>
-  <p>Five projects that take routine work off a small team. Each one starts on a laptop with <code>docker compose up</code>, on demo data and without paid keys.</p>
+  <p>Five projects that take routine work off a small team. Each one has a demo in the browser and starts on a laptop with <code>docker compose up</code>, on demo data and without paid keys.</p>
 </div>
 <article id="lead-triage">
-  <a class="shot" href="https://github.com/serdev43-ai/lead-triage"><img src="img/lead-triage.webp" width="1280" height="720" loading="lazy" alt="Lead list with one lead open: its category, urgency and the reply that was sent"></a>
+  <a class="shot" href="https://serdev43-ai.github.io/lead-triage/"><img src="img/lead-triage.webp" width="1280" height="720" loading="lazy" alt="Lead list with one lead open: its category, urgency and the reply that was sent"></a>
   <div>
     <h3>Lead Triage</h3>
     <p>Requests from a website form, email and Telegram land in one list. An LLM sorts them, the client gets a reply in their own language, and a manager is alerted only when something is urgent.</p>
@@ -193,10 +193,10 @@ footer p { margin: 0; }
       <li>An email or phone number that is not in the message is rejected as invented. The same process is also built in n8n, with a comparison of both ways.</li>
     </ul>
     <div class="links">
-      <a class="main" href="https://github.com/serdev43-ai/lead-triage" aria-label="Code of Lead Triage on GitHub">Code</a>
-      <a href="https://github.com/serdev43-ai/lead-triage#run-it" aria-label="How to run Lead Triage">Run it</a>
+      <a class="main" href="https://serdev43-ai.github.io/lead-triage/" aria-label="Live demo of Lead Triage">Live demo</a>
+      <a href="https://github.com/serdev43-ai/lead-triage" aria-label="Code of Lead Triage on GitHub">Code</a>
     </div>
-    <p class="note">By default a rule-based mock replaces the LLM. Classification quality on real requests has not been measured yet.</p>
+    <p class="note">The demo runs in the browser, and simple rules replace the LLM. Classification quality on real requests has not been measured yet.</p>
   </div>
   <ol class="flow" aria-label="How Lead Triage works">
     <li><b>Form, email, Telegram</b><span>stored, then deduplicated</span></li>
@@ -207,7 +207,7 @@ footer p { margin: 0; }
 </article>
 
 <article id="invoice-processing">
-  <a class="shot" href="https://github.com/serdev43-ai/invoice-processing"><img src="img/invoice-processing.webp" width="1280" height="720" loading="lazy" alt="Review screen: the invoice on the left, extracted fields and checks on the right"></a>
+  <a class="shot" href="https://serdev43-ai.github.io/invoice-processing/"><img src="img/invoice-processing.webp" width="1280" height="720" loading="lazy" alt="Review screen: the invoice on the left, extracted fields and checks on the right"></a>
   <div>
     <h3>Invoice Processing</h3>
     <p>An invoice arrives as a PDF, a phone photo or an email. The service reads it, checks the arithmetic and asks a person only where something is doubtful.</p>
@@ -216,10 +216,10 @@ footer p { margin: 0; }
       <li>On 20 synthetic documents 98.4% of values were right, and no document with a wrong value was marked as ready.</li>
     </ul>
     <div class="links">
-      <a class="main" href="https://github.com/serdev43-ai/invoice-processing" aria-label="Code of Invoice Processing on GitHub">Code</a>
-      <a href="https://github.com/serdev43-ai/invoice-processing#run-it" aria-label="How to run Invoice Processing">Run it</a>
+      <a class="main" href="https://serdev43-ai.github.io/invoice-processing/" aria-label="Live demo of Invoice Processing">Live demo</a>
+      <a href="https://github.com/serdev43-ai/invoice-processing" aria-label="Code of Invoice Processing on GitHub">Code</a>
     </div>
-    <p class="note">The result is for the free rules, which were tuned on the same set. The mode with Claude has not been measured yet.</p>
+    <p class="note">The demo shows the same 20 documents, read in advance. The result is for the free rules, which were tuned on the same set. The mode with Claude has not been measured yet.</p>
   </div>
   <ol class="flow" aria-label="How Invoice Processing works">
     <li><b>PDF, photo, email</b><span>photos are straightened</span></li>
@@ -230,7 +230,7 @@ footer p { margin: 0; }
 </article>
 
 <article id="job-market-analytics">
-  <a class="shot" href="https://github.com/serdev43-ai/job-market-analytics"><img src="img/job-market-analytics.webp" width="1280" height="720" loading="lazy" alt="Dashboard with demand for skills, directions and pay in IT job postings"></a>
+  <a class="shot" href="https://serdev43-ai.github.io/job-market-analytics/"><img src="img/job-market-analytics.webp" width="1280" height="720" loading="lazy" alt="Dashboard with demand for skills, directions and pay in IT job postings"></a>
   <div>
     <h3>Job Market Analytics</h3>
     <p>Every morning a pipeline collects IT job postings, lets an LLM read them and turns free text into numbers: skills in demand, growing directions and pay by level.</p>
@@ -239,10 +239,10 @@ footer p { margin: 0; }
       <li>On 24 postings with traps the free rules got 80.8% of fields right, against 99.3% on ordinary ones. That gap is the reason to use an LLM.</li>
     </ul>
     <div class="links">
-      <a class="main" href="https://github.com/serdev43-ai/job-market-analytics" aria-label="Code of Job Market Analytics on GitHub">Code</a>
-      <a href="https://github.com/serdev43-ai/job-market-analytics#run-it" aria-label="How to run Job Market Analytics">Run it</a>
+      <a class="main" href="https://serdev43-ai.github.io/job-market-analytics/" aria-label="Live demo of Job Market Analytics">Live demo</a>
+      <a href="https://github.com/serdev43-ai/job-market-analytics" aria-label="Code of Job Market Analytics on GitHub">Code</a>
     </div>
-    <p class="note">The demo runs on 1,286 fictional postings in the format of the real APIs. The mode with Claude has not been measured yet.</p>
+    <p class="note">The demo shows one run on 1,286 fictional postings in the format of the real APIs. The mode with Claude has not been measured yet.</p>
   </div>
   <ol class="flow" aria-label="How Job Market Analytics works">
     <li><b>Three job APIs</b><span>loaded with dlt</span></li>
@@ -253,7 +253,7 @@ footer p { margin: 0; }
 </article>
 
 <article id="support-agent">
-  <a class="shot" href="https://github.com/serdev43-ai/support-agent"><img src="img/support-agent.webp" width="1280" height="720" loading="lazy" alt="A demo shop with the support chat open: an answer with a link to its source and an order status"></a>
+  <a class="shot" href="https://serdev43-ai.github.io/support-agent/"><img src="img/support-agent.webp" width="1280" height="720" loading="lazy" alt="A demo shop with the support chat open: an answer with a link to its source and an order status"></a>
   <div>
     <h3>Support Agent</h3>
     <p>The agent answers customers on a website and in Telegram from the company's own articles. When there is no source, it hands the conversation to a person with a short summary.</p>
@@ -262,10 +262,10 @@ footer p { margin: 0; }
       <li>In a 30-question test the free rules gave the right outcome in 25. Tests also assume that the model is hijacked and check that no data leaks.</li>
     </ul>
     <div class="links">
-      <a class="main" href="https://github.com/serdev43-ai/support-agent" aria-label="Code of Support Agent on GitHub">Code</a>
-      <a href="https://github.com/serdev43-ai/support-agent#run-it" aria-label="How to run Support Agent">Run it</a>
+      <a class="main" href="https://serdev43-ai.github.io/support-agent/" aria-label="Live demo of Support Agent">Live demo</a>
+      <a href="https://github.com/serdev43-ai/support-agent" aria-label="Code of Support Agent on GitHub">Code</a>
     </div>
-    <p class="note">The shop is fictional and simple rules replace the LLM by default. The mode with Claude has not been measured yet.</p>
+    <p class="note">The demo runs the real server code in the browser. The shop is fictional, simple rules replace the LLM, and the search is simpler than in the full version. The mode with Claude has not been measured yet.</p>
   </div>
   <ol class="flow" aria-label="How Support Agent works">
     <li><b>Widget, Telegram</b><span>one queue in PostgreSQL</span></li>
@@ -276,7 +276,7 @@ footer p { margin: 0; }
 </article>
 
 <article id="production-infra">
-  <a class="shot" href="https://github.com/serdev43-ai/production-infra"><img src="img/production-infra.webp" width="1280" height="720" loading="lazy" alt="Grafana dashboard: sites, alerts, memory, requests, versions and verified backups"></a>
+  <a class="shot" href="https://serdev43-ai.github.io/production-infra/"><img src="img/production-infra.webp" width="1280" height="720" loading="lazy" alt="Grafana dashboard: sites, alerts, memory, requests, versions and verified backups"></a>
   <div>
     <h3>Production Infra</h3>
     <p>One server that runs the four projects above: HTTPS, releases without downtime, rollback, monitoring, explained alerts and backups that are proven to restore. All of it is code.</p>
@@ -285,10 +285,10 @@ footer p { margin: 0; }
       <li>A backup counts only after it has been restored into an empty database and compared table by table.</li>
     </ul>
     <div class="links">
-      <a class="main" href="https://github.com/serdev43-ai/production-infra" aria-label="Code of Production Infra on GitHub">Code</a>
-      <a href="https://github.com/serdev43-ai/production-infra#try-it-on-a-laptop" aria-label="How to run Production Infra">Run it</a>
+      <a class="main" href="https://serdev43-ai.github.io/production-infra/" aria-label="Live demo of Production Infra">Live demo</a>
+      <a href="https://github.com/serdev43-ai/production-infra" aria-label="Code of Production Infra on GitHub">Code</a>
     </div>
-    <p class="note">Tested on a local stand and in GitHub Actions. It has not been deployed to a cloud server yet.</p>
+    <p class="note">The demo is a recording of a real run on a local stand. The code is also tested in GitHub Actions. It has not been deployed to a cloud server yet.</p>
   </div>
   <ol class="flow" aria-label="How Production Infra works">
     <li><b>GitHub Actions</b><span>tests, images</span></li>
