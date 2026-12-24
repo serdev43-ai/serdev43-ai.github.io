@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Serhij Antonyuk: data engineering and AI automation projects</title>
-<meta name="description" content="Eight projects with public code: three in data engineering and five in AI automation, all with live demos, from lead triage and invoices to a support agent and the server they run on.">
+<meta name="description" content="Nine projects with public code: four in data engineering and five in AI automation, eight of them with live demos, from lead triage and invoices to a support agent and the server they run on.">
 <link rel="canonical" href="https://serdev43-ai.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://serdev43-ai.github.io/">
 <meta property="og:title" content="Serhij Antonyuk: data engineering and AI automation projects">
-<meta property="og:description" content="Three data engineering and five AI automation projects, all with live demos and public code.">
+<meta property="og:description" content="Four data engineering and five AI automation projects with public code, eight of them with live demos.">
 <meta property="og:image" content="https://serdev43-ai.github.io/img/share.png">
 <meta property="og:image:alt" content="jobpulse dashboard: the most requested skills in Data and AI vacancies">
 <meta name="twitter:card" content="summary_large_image">
@@ -100,7 +100,7 @@ footer p { margin: 0; }
   <h1>Serhij Antonyuk</h1>
   <p>Data pipelines on real public data, and AI automation for everyday business work. All of the code is on GitHub.</p>
   <nav aria-label="Projects">
-    <a href="#data-engineering">Data engineering: 3 projects</a>
+    <a href="#data-engineering">Data engineering: 4 projects</a>
     <a href="#ai-automation">AI automation: 5 projects</a>
   </nav>
 </header>
@@ -108,7 +108,7 @@ footer p { margin: 0; }
 <main>
 <div class="group" id="data-engineering">
   <h2>Data engineering</h2>
-  <p>Three projects on real public data. Each one has a demo to click through.</p>
+  <p>Four projects on real public data. Three have a demo to click through, and the streaming one has a recording.</p>
 </div>
 <article id="jobpulse">
   <a class="shot" href="https://serdev43-ai.github.io/jobpulse/"><img src="img/jobpulse.webp" width="1280" height="720" alt="jobpulse demo: bar chart of the most requested skills, led by Python with 108 vacancies and SQL with 94"></a>
@@ -176,6 +176,29 @@ footer p { margin: 0; }
     <li><b>Auto Loader, Delta Lake</b><span>bronze and silver</span></li>
     <li><b>PySpark</b><span>gold star schema, quality gates</span></li>
     <li><b>Databricks, React</b><span>dashboard and static site</span></li>
+  </ol>
+</article>
+
+<article id="crypto-streaming-lakehouse">
+  <a class="shot" href="https://github.com/serdev43-ai/crypto-streaming-lakehouse/blob/main/docs/images/demo.gif"><img src="img/crypto-streaming-lakehouse.webp" width="1280" height="720" loading="lazy" alt="Grafana dashboard with live Bitcoin trades: last price, spread, trades per minute and one-minute candles"></a>
+  <div>
+    <h3>Crypto Streaming Lakehouse</h3>
+    <p>What is the market doing right now, and can the numbers be trusted after a crash? Live Binance trades and quotes for 15 pairs go through Kafka-compatible Redpanda and Spark into Iceberg and ClickHouse.</p>
+    <ul class="points">
+      <li>After the daily backfill, all 21,600 one-minute candles of a day equal Binance's official ones. Checked for three days in a row.</li>
+      <li>Spark was killed in the middle of a batch. It resumed from its checkpoints, and none of the 45,444 trades checked was lost or doubled.</li>
+    </ul>
+    <div class="links">
+      <a class="main" href="https://github.com/serdev43-ai/crypto-streaming-lakehouse/blob/main/docs/images/demo.gif" aria-label="Recording of Crypto Streaming Lakehouse">Recording</a>
+      <a href="https://github.com/serdev43-ai/crypto-streaming-lakehouse" aria-label="Code of Crypto Streaming Lakehouse on GitHub">Code</a>
+    </div>
+    <p class="note">There is no live demo, because the pipeline runs in Docker on a laptop. The recording shows live data, five times faster than real time.</p>
+  </div>
+  <ol class="flow" aria-label="How data moves through Crypto Streaming Lakehouse">
+    <li><b>Binance WebSocket</b><span>gaps are detected</span></li>
+    <li><b>Redpanda</b><span>Avro schemas, dead-letter topic</span></li>
+    <li><b>Spark, Iceberg</b><span>bronze, silver, gold</span></li>
+    <li><b>ClickHouse, Grafana</b><span>live dashboards, alerts</span></li>
   </ol>
 </article>
 
