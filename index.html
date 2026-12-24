@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serhij Antonyuk: data engineering projects</title>
+<meta name="description" content="Three data engineering projects, each with a live demo and public code: job-market trends, Ukrainian public procurement, and a GitHub events lakehouse.">
+<link rel="canonical" href="https://serdev43-ai.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://serdev43-ai.github.io/">
+<meta property="og:title" content="Serhij Antonyuk: data engineering projects">
+<meta property="og:description" content="Three data engineering projects, each with a live demo and public code.">
+<meta property="og:image" content="https://serdev43-ai.github.io/img/share.png">
+<meta property="og:image:alt" content="jobpulse dashboard: the most requested skills in Data and AI vacancies">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23134a9c'/%3E%3Cpath d='M8 24V15M16 24V8M24 24V12' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #e9eef4; --ink: #12213a; --soft: #46566f; --line: #c3cedc;
+  --accent: #134a9c; --on-accent: #fff; --hover: #0d3673;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101a2a; --ink: #e8eef7; --soft: #a7b6cb; --line: #2f3f57;
+    --accent: #8fb9f7; --on-accent: #0c1626; --hover: #b4d0fa;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--hover); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+header { padding: 72px 0 56px; }
+h1 { margin: 0; font-size: clamp(2.5rem, 7vw, 4.5rem); line-height: 1; letter-spacing: -.02em; font-weight: 750; }
+header p { margin: 20px 0 0; max-width: 34em; font-size: 1.25rem; color: var(--soft); text-wrap: pretty; }
+
+article {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px 48px;
+  padding: 48px 0; border-top: 1px solid var(--line);
+}
+.shot { display: block; align-self: start; }
+.shot img {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff;
+}
+h2 { margin: 0 0 10px; font-size: 1.75rem; line-height: 1.15; letter-spacing: -.02em; }
+article p { margin: 0 0 14px; text-wrap: pretty; }
+.points { margin: 0 0 22px; padding-left: 1.1em; }
+.points li { margin-bottom: 8px; }
+.points li::marker { color: var(--soft); }
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+.links a {
+  padding: 10px 20px; border: 2px solid var(--accent); border-radius: 8px;
+  font-weight: 650; text-decoration: none;
+}
+.links .main { background: var(--accent); color: var(--on-accent); }
+.links .main:hover { background: var(--hover); border-color: var(--hover); }
+article .note { margin: 14px 0 0; font-size: .9rem; color: var(--soft); }
+
+/* The path the data takes: the one thing that differs most between the projects. */
+.flow {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 14px 0;
+  margin: 0; padding: 0; list-style: none; font-size: .95rem;
+}
+.flow li { flex: 1 1 0; min-width: 170px; padding: 12px 18px 0 0; border-top: 3px solid var(--accent); position: relative; }
+.flow li::before {
+  content: ""; position: absolute; top: -11px; left: -3px; width: 13px; height: 13px;
+  border-radius: 50%; background: var(--accent); border: 3px solid var(--bg);
+}
+.flow b { display: block; font-weight: 650; }
+.flow span { color: var(--soft); }
+
+footer { padding: 32px 0 64px; border-top: 1px solid var(--line); color: var(--soft); }
+footer p { margin: 0; }
+
+@media (max-width: 820px) {
+  .wrap { padding: 0 18px; }
+  header { padding: 44px 0 36px; }
+  article { grid-template-columns: minmax(0, 1fr); padding: 36px 0; }
+  .flow { flex-direction: column; gap: 0; }
+  .flow li { min-width: 0; padding: 0 0 14px 22px; border-top: 0; border-left: 3px solid var(--accent); margin-left: 5px; }
+  .flow li:last-child { padding-bottom: 0; }
+  .flow li::before { top: 3px; left: -11px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Serhij Antonyuk</h1>
+  <p>Three data engineering projects on real public data. Each one has a demo to click through and all of its code on GitHub.</p>
+</header>
+
+<main>
+<article id="jobpulse">
+  <a class="shot" href="https://serdev43-ai.github.io/jobpulse/"><img src="img/jobpulse.webp" width="1280" height="720" alt="jobpulse demo: bar chart of the most requested skills, led by Python with 108 vacancies and SQL with 94"></a>
+  <div>
+    <h2>jobpulse</h2>
+    <p>Which skills do Data and AI employers in Ukraine and EU-remote ask for? jobpulse collects vacancies from five public sources, tracks skills by week and answers questions with links to the original postings.</p>
+    <ul class="points">
+      <li>Search combines full text and vectors, and answers cite the vacancies they use.</li>
+      <li>With the current prompt, a local 7B model got statistics right in only 5 of 10 test questions. Code now checks its percentages against the database and replaces a wrong answer.</li>
+    </ul>
+    <div class="links">
+      <a class="main" href="https://serdev43-ai.github.io/jobpulse/" aria-label="Live demo of jobpulse">Live demo</a>
+      <a href="https://github.com/serdev43-ai/jobpulse" aria-label="Code of jobpulse on GitHub">Code</a>
+    </div>
+    <p class="note">The demo is a snapshot of 147 vacancies from 23 December 2026 with recorded answers.</p>
+  </div>
+  <ol class="flow" aria-label="How data moves through jobpulse">
+    <li><b>RSS and job-board APIs</b><span>loaded with dlt</span></li>
+    <li><b>Postgres + pgvector</b><span>one store for all of it</span></li>
+    <li><b>dbt</b><span>tested marts, run by Dagster</span></li>
+    <li><b>FastAPI, MCP, React</b><span>search, trends, answers</span></li>
+  </ol>
+</article>
+
+<article id="prozorro-spend-analytics">
+  <a class="shot" href="https://serdev43-ai.github.io/prozorro-spend-analytics/"><img src="img/prozorro.webp" width="1000" height="562" loading="lazy" alt="Prozorro dashboard, Competition page: 2.09 valid bids per lot, 55.8% of lots with a single bid"></a>
+  <div>
+    <h2>Prozorro Spend Analytics</h2>
+    <p>Who buys what from whom in Ukrainian public procurement, and how competitive is it? This batch pipeline turns the Prozorro tender feed into a star schema and a ten-page dashboard.</p>
+    <ul class="points">
+      <li>In the sample, 83.1% of tenders used a non-competitive procedure.</li>
+      <li>The same dbt project runs on DuckDB and BigQuery. All 26 shared tables came out identical.</li>
+    </ul>
+    <div class="links">
+      <a class="main" href="https://serdev43-ai.github.io/prozorro-spend-analytics/" aria-label="Live demo of Prozorro Spend Analytics">Live demo</a>
+      <a href="https://github.com/serdev43-ai/prozorro-spend-analytics" aria-label="Code of Prozorro Spend Analytics on GitHub">Code</a>
+    </div>
+    <p class="note">The data is a 2% sample of tenders modified from 14 November to 19 December 2026.</p>
+  </div>
+  <ol class="flow" aria-label="How data moves through Prozorro Spend Analytics">
+    <li><b>Prozorro and NBU APIs</b><span>run by Airflow</span></li>
+    <li><b>Parquet</b><span>data contracts, quarantine</span></li>
+    <li><b>DuckDB, BigQuery + dbt</b><span>star schema with history</span></li>
+    <li><b>Evidence</b><span>static dashboard</span></li>
+  </ol>
+</article>
+
+<article id="gha-lakehouse">
+  <a class="shot" href="https://serdev43-ai.github.io/gha-lakehouse/"><img src="img/gha-lakehouse.webp" width="1100" height="619" loading="lazy" alt="gha-lakehouse site, Time to merge page: 54.3% of timed pull requests were merged in under a minute"></a>
+  <div>
+    <h2>gha-lakehouse</h2>
+    <p>Which open-source projects are active, and which depend on one person? A lakehouse on Databricks Free Edition turns GitHub's public event history into tables that answer seven such questions.</p>
+    <ul class="points">
+      <li>One week at a 5% sample is 1,098,991 events, with the same count in every layer and all 61 blocking checks passed.</li>
+      <li>Five failure drills can be repeated with one command. Recovery from a bad deploy took 124 seconds.</li>
+    </ul>
+    <div class="links">
+      <a class="main" href="https://serdev43-ai.github.io/gha-lakehouse/" aria-label="Live demo of gha-lakehouse">Live demo</a>
+      <a href="https://github.com/serdev43-ai/gha-lakehouse" aria-label="Code of gha-lakehouse on GitHub">Code</a>
+    </div>
+    <p class="note">The demo shows two full days, 13 and 14 January 2026: 7.06 million events.</p>
+  </div>
+  <ol class="flow" aria-label="How data moves through gha-lakehouse">
+    <li><b>GH Archive</b><span>hourly event files</span></li>
+    <li><b>Auto Loader, Delta Lake</b><span>bronze and silver</span></li>
+    <li><b>PySpark</b><span>gold star schema, quality gates</span></li>
+    <li><b>Databricks, React</b><span>dashboard and static site</span></li>
+  </ol>
+</article>
+</main>
+
+<footer>
+  <p>More on <a href="https://github.com/serdev43-ai">GitHub</a>.</p>
+</footer>
+</div>
+</body>
+</html>
