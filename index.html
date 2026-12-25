@@ -106,6 +106,20 @@ footer p { margin: 0; }
 .work li { padding:12px 0; border-top:1px solid var(--line); }
 .work b { display:block; }
 .work span { color:var(--soft); }
+
+.wgrid { list-style:none; padding:0; margin:20px 0 0; display:grid; gap:22px; }
+.wgrid.big { grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); }
+.wgrid.small { grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:18px; }
+.wcard { display:flex; flex-direction:column; gap:6px; }
+.wcard img, .wcard .noimg { width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; border:1px solid var(--line); border-radius:8px; background:#fff; }
+.wcard .noimg { display:flex; align-items:center; justify-content:center; background:var(--line); color:var(--soft); font-size:.9rem; text-align:center; padding:12px; }
+.wcard .tag { font-size:.8rem; color:var(--soft); text-transform:uppercase; letter-spacing:.06em; margin-top:4px; }
+.wcard b { font-size:1.1rem; line-height:1.25; }
+.wcard.sm b { font-size:1rem; }
+.wcard .d { color:var(--soft); font-size:.95rem; }
+.wcard.sm .d { font-size:.88rem; }
+.wlink { font-weight:650; font-size:.95rem; }
+h3.sub { margin:40px 0 0; font-size:1.4rem; }
 </style>
 </head>
 <body>
@@ -123,8 +137,8 @@ footer p { margin: 0; }
   <p class="open">Open to full-time remote roles: Full-stack or Frontend (React, Vue) with AI features.</p>
   <nav aria-label="Sections">
     <a href="#ai-features">AI features in products</a>
-    <a href="#how">How I add AI</a>
     <a href="#commercial">Commercial work</a>
+    <a href="#how">How I add AI</a>
     <a href="#agents">How I work with AI agents</a>
     <a href="#infra-data">Infrastructure and data</a>
   </nav>
@@ -223,6 +237,16 @@ footer p { margin: 0; }
     <li><b>FastAPI, MCP, React</b><span>search, trends, answers</span></li>
   </ol>
 </article>
+<section class="block" id="commercial">
+  <h2>Commercial work</h2>
+  <p>Nine years of client and product work: React, Vue, TypeScript, Laravel. Live sites you can open.</p>
+  <ul class="wgrid big"><li class="wcard"><img src="img/web/vodafone-careers.webp" alt="Vodafone Ukraine careers portal" loading="lazy"><span class="tag">Agency VIS-A-VIS</span><b>Vodafone Ukraine careers portal</b><span class="d">Built from scratch, from markup to integrations. Still live.</span><a class="wlink" href="https://career.vodafone.ua/">Open</a></li><li class="wcard"><div class="noimg">NDA · screens are private</div><span class="tag">React · TypeScript · AG Grid</span><b>Manufacturing ERP</b><span class="d">Price-list subsystem end to end, ~40 real-time grid screens, ~990 Playwright E2E and ~500 unit tests.</span></li><li class="wcard"><img src="img/web/dialllog.webp" alt="CRM Dialllog" loading="lazy"><span class="tag">Vue 3 · Vuex</span><b>CRM Dialllog</b><span class="d">UI kit of 125 components, calendar and mail integration, Kanban load cut from ~1 min to ~20 s.</span><a class="wlink" href="https://prep.dialllog.co/">Open</a></li><li class="wcard"><img src="img/web/1guygadget.webp" alt="1GuyGadget buyback e-commerce" loading="lazy"><span class="tag">Laravel · PHP 8</span><b>1GuyGadget buyback e-commerce</b><span class="d">Server-side checkout logic covered by 203 PHPUnit tests.</span><a class="wlink" href="https://buy.1guygadget.com/">Open</a></li><li class="wcard"><img src="img/web/civil-voices.webp" alt="Civil Voices Museum" loading="lazy"><span class="tag">JavaScript · Canvas</span><b>Civil Voices Museum</b><span class="d">Interactive online museum of war stories with custom animations.</span><a class="wlink" href="https://civilvoicesmuseum.org/expositions/cloud">Open</a></li><li class="wcard"><img src="img/web/horizon-park.webp" alt="Horizon Park" loading="lazy"><span class="tag">JavaScript · animations</span><b>Horizon Park</b><span class="d">Interactive, animated site for a business park in Kyiv.</span><a class="wlink" href="https://horizon-park.com.ua/">Open</a></li></ul>
+  <h3 class="sub">More client sites</h3>
+  <ul class="wgrid small"><li class="wcard sm"><img src="img/web/vodafone-ua.webp" alt="vodafone.ua and Vodafone Pay" loading="lazy"><span class="tag">VIS-A-VIS</span><b>vodafone.ua and Vodafone Pay</b><span class="d">Many tasks on the main site and the payment service.</span><a class="wlink" href="https://www.vodafone.ua/">Open</a></li><li class="wcard sm"><img src="img/web/raiffeisen.webp" alt="Raiffeisen Bank Ukraine" loading="lazy"><span class="tag">VIS-A-VIS</span><b>Raiffeisen Bank Ukraine</b><span class="d">Tasks on the bank website.</span><a class="wlink" href="https://raiffeisen.ua/">Open</a></li><li class="wcard sm"><img src="img/web/oberig.webp" alt="Oberig clinic" loading="lazy"><span class="tag">VIS-A-VIS</span><b>Oberig clinic</b><span class="d">Tasks on the laboratory and clinic website.</span><a class="wlink" href="https://oberig.ua/">Open</a></li><li class="wcard sm"><img src="img/web/links-me.webp" alt="links.me" loading="lazy"><span class="tag">Laravel</span><b>links.me</b><span class="d">Guest-post and backlink marketplace.</span><a class="wlink" href="https://links.me/">Open</a></li><li class="wcard sm"><img src="img/web/accu-chek.webp" alt="Accu-Chek Ukraine" loading="lazy"><span class="tag">Laravel</span><b>Accu-Chek Ukraine</b><span class="d">Roche brand website with a product catalogue.</span><a class="wlink" href="https://accu-chek.com.ua/">Open</a></li><li class="wcard sm"><img src="img/web/r1tv.webp" alt="R1 online school" loading="lazy"><span class="tag">Laravel</span><b>R1 online school</b><span class="d">Online school website in three languages.</span><a class="wlink" href="https://r1tv.lv/">Open</a></li><li class="wcard sm"><img src="img/web/horoshop.webp" alt="Horoshop" loading="lazy"><span class="tag">E-commerce platform</span><b>Horoshop</b><span class="d">Refactoring and new features on a large platform.</span><a class="wlink" href="https://horoshop.ua/ua/">Open</a></li><li class="wcard sm"><img src="img/web/iq-construction.webp" alt="IQ Construction" loading="lazy"><span class="tag">ZORELIT</span><b>IQ Construction</b><span class="d">Animated corporate site.</span><a class="wlink" href="https://iqconstruction.com.ua/">Open</a></li><li class="wcard sm"><img src="img/web/expoplaza.webp" alt="Kyiv Expo Plaza" loading="lazy"><span class="tag">ZORELIT</span><b>Kyiv Expo Plaza</b><span class="d">Interactive site for an exhibition centre.</span><a class="wlink" href="https://expoplaza.kiev.ua/">Open</a></li><li class="wcard sm"><img src="img/web/vidimost.webp" alt="VidiMost" loading="lazy"><span class="tag">ZORELIT</span><b>VidiMost</b><span class="d">Online store for video surveillance systems.</span><a class="wlink" href="https://vidimost.com/">Open</a></li><li class="wcard sm"><img src="img/web/irenebukur.webp" alt="Irene Bukur" loading="lazy"><span class="tag">Retail</span><b>Irene Bukur</b><span class="d">Promotional landing pages and site improvements.</span><a class="wlink" href="https://irenebukur.com/">Open</a></li></ul>
+  <h3 class="sub" id="open-source">Open source and browser extensions</h3>
+  <ul class="wgrid small"><li class="wcard sm"><img src="img/web/mineral.webp" alt="Mineral theme for Filament" loading="lazy"><span class="tag">Open source · Laravel</span><b>Mineral theme for Filament</b><span class="d">Admin theme for Filament 4/5 on Packagist: light and dark mode, contrast checks.</span><a class="wlink" href="https://github.com/sergfront/filament-mineral-theme">Open</a></li><li class="wcard sm"><img src="img/web/ext-amazon.webp" alt="Invoice Downloader for Amazon" loading="lazy"><span class="tag">Chrome · Firefox</span><b>Invoice Downloader for Amazon</b><span class="d">Downloads all invoices for a period as PDFs plus a spreadsheet.</span><a class="wlink" href="https://chromewebstore.google.com/detail/edojcjabninfiinpimamboomadmplihe">Open</a></li><li class="wcard sm"><img src="img/web/ext-kindle.webp" alt="Highlights Exporter for Kindle" loading="lazy"><span class="tag">Chrome · Firefox</span><b>Highlights Exporter for Kindle</b><span class="d">Exports highlights and notes to Markdown and CSV.</span><a class="wlink" href="https://chromewebstore.google.com/detail/eoaibnafhjpjpanbblikbhndgicaloog">Open</a></li><li class="wcard sm"><img src="img/web/ext-trello.webp" alt="Board Exporter for Trello" loading="lazy"><span class="tag">Firefox</span><b>Board Exporter for Trello</b><span class="d">Exports a board to CSV, JSON or Markdown.</span><a class="wlink" href="https://addons.mozilla.org/uk/firefox/addon/trello-board-exporter/">Open</a></li><li class="wcard sm"><div class="noimg">HTML5 · Canvas · MRAID</div><span class="tag">Playable ad</span><b>Color Sort</b><span class="d">One self-contained HTML5 file, no external requests.</span><a class="wlink" href="https://sergfront.github.io/playable/color-sort/">Play</a></li></ul>
+</section>
+
 <section class="block" id="how">
   <h2>How I add AI to your product</h2>
   <ol class="flow steps">
@@ -233,18 +257,6 @@ footer p { margin: 0; }
   </ol>
 </section>
 
-<section class="block" id="commercial">
-  <h2>Commercial work</h2>
-  <p>Nine years of client and product work. More on my <a href="https://sergfront.github.io">earlier portfolio</a>.</p>
-  <ul class="work">
-    <li><b>Manufacturing ERP (React, TypeScript, AG Grid)</b><span>price-list subsystem, ~40 grid screens with real-time updates, ~500 unit and ~990 Playwright tests</span></li>
-    <li><b>CRM Dialllog (Vue 3)</b><span>UI kit of 125 components, calendar and mail integration, Kanban load cut from ~1 min to ~20 s</span></li>
-    <li><b>Gadget buyback e-commerce (Laravel, PHP 8)</b><span>server-side checkout logic covered by 203 PHPUnit tests</span></li>
-    <li><b>Vodafone Ukraine careers portal</b><span>built from scratch, from markup to integrations (career.vodafone.ua)</span></li>
-    <li><b>Vodafone, Vodafone Pay, Raiffeisen Bank, Oberig</b><span>up to 4 client projects in parallel</span></li>
-    <li><b>Civil Voices online museum</b><span>interactive exhibition with custom JS and Canvas animations</span></li>
-  </ul>
-</section>
 
 <section class="block" id="agents">
   <h2>How I work with AI agents</h2>
