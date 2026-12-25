@@ -1,6 +1,6 @@
 # serdev43-ai.github.io
 
-Portfolio page of Serhij Antonyuk: <https://serdev43-ai.github.io/>
+Portfolio page of Serhii Antoniuk: <https://serdev43-ai.github.io/>
 
 | Project | Live demo | Code |
 |---|---|---|

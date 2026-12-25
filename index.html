@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Serhij Antonyuk: data engineering and AI automation projects</title>
-<meta name="description" content="Nine projects with public code: four in data engineering and five in AI automation, eight of them with live demos, from lead triage and invoices to a support agent and the server they run on.">
+<title>Serhii Antoniuk: full-stack developer (React, Vue, Laravel) and AI integrations</title>
+<meta name="description" content="Serhii Antoniuk, full-stack developer with 9 years of commercial web development (React, Vue 3, TypeScript, Laravel). LLM features that are safe to ship, with live demos and public code.">
 <link rel="canonical" href="https://serdev43-ai.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://serdev43-ai.github.io/">
-<meta property="og:title" content="Serhij Antonyuk: data engineering and AI automation projects">
-<meta property="og:description" content="Four data engineering and five AI automation projects with public code, eight of them with live demos.">
+<meta property="og:title" content="Serhii Antoniuk: full-stack developer (React, Vue, Laravel) and AI integrations">
+<meta property="og:description" content="Full-stack developer (React, Vue, TypeScript, Laravel) who adds AI to real products. Live demos and public code.">
 <meta property="og:image" content="https://serdev43-ai.github.io/img/share.png">
 <meta property="og:image:alt" content="jobpulse dashboard: the most requested skills in Data and AI vacancies">
 <meta name="twitter:card" content="summary_large_image">
@@ -92,119 +92,48 @@ footer p { margin: 0; }
   .flow li:last-child { padding-bottom: 0; }
   .flow li::before { top: 3px; left: -11px; }
 }
+
+.cta { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
+.cta a { padding:10px 20px; border:2px solid var(--accent); border-radius:8px; font-weight:650; text-decoration:none; }
+.cta a.main { background:var(--accent); color:var(--on-accent); }
+.cta a.main:hover { background:var(--hover); border-color:var(--hover); }
+.open { margin-top:18px !important; font-size:1rem !important; }
+.block { padding:40px 0; border-top:1px solid var(--line); }
+.block h2 { margin:0 0 12px; font-size:2.25rem; line-height:1.1; letter-spacing:-.02em; }
+.block p { max-width:44em; color:var(--soft); }
+.steps { margin:18px 0 0; }
+.work { list-style:none; padding:0; margin:18px 0 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:14px 36px; }
+.work li { padding:12px 0; border-top:1px solid var(--line); }
+.work b { display:block; }
+.work span { color:var(--soft); }
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <h1>Serhij Antonyuk</h1>
-  <p>Data pipelines on real public data, and AI automation for everyday business work. All of the code is on GitHub.</p>
-  <nav aria-label="Projects">
-    <a href="#data-engineering">Data engineering: 4 projects</a>
-    <a href="#ai-automation">AI automation: 5 projects</a>
+  <h1>Serhii Antoniuk</h1>
+  <p><b>Full-stack developer who adds AI to real products.</b> 9 years of commercial web development: React, Vue 3, TypeScript, Laravel. I build LLM features that are safe to ship: structured output checked in code, a fallback when the API is down, evals before release. Remote from Ukraine since 2020.</p>
+  <div class="cta">
+    <a class="main" href="cv/Antoniuk_Serhii_Fullstack_CV_EN.pdf">CV (PDF)</a>
+    <a href="https://t.me/serhiy_fr_99">Telegram</a>
+    <a href="mailto:sergefrontend@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/serhii-antoniuk-05b8b0171">LinkedIn</a>
+    <a href="https://github.com/serdev43-ai">GitHub</a>
+  </div>
+  <p class="open">Open to full-time remote roles: Full-stack or Frontend (React, Vue) with AI features.</p>
+  <nav aria-label="Sections">
+    <a href="#ai-features">AI features in products</a>
+    <a href="#how">How I add AI</a>
+    <a href="#commercial">Commercial work</a>
+    <a href="#agents">How I work with AI agents</a>
+    <a href="#infra-data">Infrastructure and data</a>
   </nav>
 </header>
 
 <main>
-<div class="group" id="data-engineering">
-  <h2>Data engineering</h2>
-  <p>Four projects on real public data. Three have a demo to click through, and the streaming one has a recording.</p>
-</div>
-<article id="jobpulse">
-  <a class="shot" href="https://serdev43-ai.github.io/jobpulse/"><img src="img/jobpulse.webp" width="1280" height="720" alt="jobpulse demo: bar chart of the most requested skills, led by Python with 108 vacancies and SQL with 94"></a>
-  <div>
-    <h3>jobpulse</h3>
-    <p>Which skills do Data and AI employers in Ukraine and EU-remote ask for? jobpulse collects vacancies from five public sources, tracks skills by week and answers questions with links to the original postings.</p>
-    <ul class="points">
-      <li>Search combines full text and vectors, and answers cite the vacancies they use.</li>
-      <li>With the current prompt, a local 7B model got statistics right in only 5 of 10 test questions. Code now checks its percentages against the database and replaces a wrong answer.</li>
-    </ul>
-    <div class="links">
-      <a class="main" href="https://serdev43-ai.github.io/jobpulse/" aria-label="Live demo of jobpulse">Live demo</a>
-      <a href="https://github.com/serdev43-ai/jobpulse" aria-label="Code of jobpulse on GitHub">Code</a>
-    </div>
-    <p class="note">The demo is a snapshot of 147 vacancies from 23 December 2026 with recorded answers.</p>
-  </div>
-  <ol class="flow" aria-label="How data moves through jobpulse">
-    <li><b>RSS and job-board APIs</b><span>loaded with dlt</span></li>
-    <li><b>Postgres + pgvector</b><span>one store for all of it</span></li>
-    <li><b>dbt</b><span>tested marts, run by Dagster</span></li>
-    <li><b>FastAPI, MCP, React</b><span>search, trends, answers</span></li>
-  </ol>
-</article>
-
-<article id="prozorro-spend-analytics">
-  <a class="shot" href="https://serdev43-ai.github.io/prozorro-spend-analytics/"><img src="img/prozorro.webp" width="1000" height="562" loading="lazy" alt="Prozorro dashboard, Competition page: 2.09 valid bids per lot, 55.8% of lots with a single bid"></a>
-  <div>
-    <h3>Prozorro Spend Analytics</h3>
-    <p>Who buys what from whom in Ukrainian public procurement, and how competitive is it? This batch pipeline turns the Prozorro tender feed into a star schema and a ten-page dashboard.</p>
-    <ul class="points">
-      <li>In the sample, 83.1% of tenders used a non-competitive procedure.</li>
-      <li>The same dbt project runs on DuckDB and BigQuery. All 26 shared tables came out identical.</li>
-    </ul>
-    <div class="links">
-      <a class="main" href="https://serdev43-ai.github.io/prozorro-spend-analytics/" aria-label="Live demo of Prozorro Spend Analytics">Live demo</a>
-      <a href="https://github.com/serdev43-ai/prozorro-spend-analytics" aria-label="Code of Prozorro Spend Analytics on GitHub">Code</a>
-    </div>
-    <p class="note">The data is a 2% sample of tenders modified from 14 November to 19 December 2026.</p>
-  </div>
-  <ol class="flow" aria-label="How data moves through Prozorro Spend Analytics">
-    <li><b>Prozorro and NBU APIs</b><span>run by Airflow</span></li>
-    <li><b>Parquet</b><span>data contracts, quarantine</span></li>
-    <li><b>DuckDB, BigQuery + dbt</b><span>star schema with history</span></li>
-    <li><b>Evidence</b><span>static dashboard</span></li>
-  </ol>
-</article>
-
-<article id="gha-lakehouse">
-  <a class="shot" href="https://serdev43-ai.github.io/gha-lakehouse/"><img src="img/gha-lakehouse.webp" width="1100" height="619" loading="lazy" alt="gha-lakehouse site, Time to merge page: 54.3% of timed pull requests were merged in under a minute"></a>
-  <div>
-    <h3>gha-lakehouse</h3>
-    <p>Which open-source projects are active, and which depend on one person? A lakehouse on Databricks Free Edition turns GitHub's public event history into tables that answer seven such questions.</p>
-    <ul class="points">
-      <li>One week at a 5% sample is 1,098,991 events, with the same count in every layer and all 61 blocking checks passed.</li>
-      <li>Five failure drills can be repeated with one command. Recovery from a bad deploy took 124 seconds.</li>
-    </ul>
-    <div class="links">
-      <a class="main" href="https://serdev43-ai.github.io/gha-lakehouse/" aria-label="Live demo of gha-lakehouse">Live demo</a>
-      <a href="https://github.com/serdev43-ai/gha-lakehouse" aria-label="Code of gha-lakehouse on GitHub">Code</a>
-    </div>
-    <p class="note">The demo shows two full days, 13 and 14 January 2026: 7.06 million events.</p>
-  </div>
-  <ol class="flow" aria-label="How data moves through gha-lakehouse">
-    <li><b>GH Archive</b><span>hourly event files</span></li>
-    <li><b>Auto Loader, Delta Lake</b><span>bronze and silver</span></li>
-    <li><b>PySpark</b><span>gold star schema, quality gates</span></li>
-    <li><b>Databricks, React</b><span>dashboard and static site</span></li>
-  </ol>
-</article>
-
-<article id="crypto-streaming-lakehouse">
-  <a class="shot" href="https://github.com/serdev43-ai/crypto-streaming-lakehouse/blob/main/docs/images/demo.gif"><img src="img/crypto-streaming-lakehouse.webp" width="1280" height="720" loading="lazy" alt="Grafana dashboard with live Bitcoin trades: last price, spread, trades per minute and one-minute candles"></a>
-  <div>
-    <h3>Crypto Streaming Lakehouse</h3>
-    <p>What is the market doing right now, and can the numbers be trusted after a crash? Live Binance trades and quotes for 15 pairs go through Kafka-compatible Redpanda and Spark into Iceberg and ClickHouse.</p>
-    <ul class="points">
-      <li>After the daily backfill, all 21,600 one-minute candles of a day equal Binance's official ones. Checked for three days in a row.</li>
-      <li>Spark was killed in the middle of a batch. It resumed from its checkpoints, and none of the 45,444 trades checked was lost or doubled.</li>
-    </ul>
-    <div class="links">
-      <a class="main" href="https://github.com/serdev43-ai/crypto-streaming-lakehouse/blob/main/docs/images/demo.gif" aria-label="Recording of Crypto Streaming Lakehouse">Recording</a>
-      <a href="https://github.com/serdev43-ai/crypto-streaming-lakehouse" aria-label="Code of Crypto Streaming Lakehouse on GitHub">Code</a>
-    </div>
-    <p class="note">There is no live demo, because the pipeline runs in Docker on a laptop. The recording shows live data, five times faster than real time.</p>
-  </div>
-  <ol class="flow" aria-label="How data moves through Crypto Streaming Lakehouse">
-    <li><b>Binance WebSocket</b><span>gaps are detected</span></li>
-    <li><b>Redpanda</b><span>Avro schemas, dead-letter topic</span></li>
-    <li><b>Spark, Iceberg</b><span>bronze, silver, gold</span></li>
-    <li><b>ClickHouse, Grafana</b><span>live dashboards, alerts</span></li>
-  </ol>
-</article>
-
-<div class="group" id="ai-automation">
-  <h2>AI automation</h2>
-  <p>Five projects that take routine work off a small team. Each one has a demo in the browser and starts on a laptop with <code>docker compose up</code>, on demo data and without paid keys.</p>
+<div class="group" id="ai-features">
+  <h2>AI features in products</h2>
+  <p>Four working applications with public code and live demos in the browser.</p>
 </div>
 <article id="lead-triage">
   <a class="shot" href="https://serdev43-ai.github.io/lead-triage/"><img src="img/lead-triage.webp" width="1280" height="720" loading="lazy" alt="Lead list with one lead open: its category, urgency and the reply that was sent"></a>
@@ -228,53 +157,6 @@ footer p { margin: 0; }
     <li><b>Laravel, Vue</b><span>reply, alert, panel</span></li>
   </ol>
 </article>
-
-<article id="invoice-processing">
-  <a class="shot" href="https://serdev43-ai.github.io/invoice-processing/"><img src="img/invoice-processing.webp" width="1280" height="720" loading="lazy" alt="Review screen: the invoice on the left, extracted fields and checks on the right"></a>
-  <div>
-    <h3>Invoice Processing</h3>
-    <p>An invoice arrives as a PDF, a phone photo or an email. The service reads it, checks the arithmetic and asks a person only where something is doubtful.</p>
-    <ul class="points">
-      <li>Confidence comes from facts, not from the model: is the value in the document, how well was it read, do the sums agree.</li>
-      <li>On 20 synthetic documents 98.4% of values were right, and no document with a wrong value was marked as ready.</li>
-    </ul>
-    <div class="links">
-      <a class="main" href="https://serdev43-ai.github.io/invoice-processing/" aria-label="Live demo of Invoice Processing">Live demo</a>
-      <a href="https://github.com/serdev43-ai/invoice-processing" aria-label="Code of Invoice Processing on GitHub">Code</a>
-    </div>
-    <p class="note">The demo shows the same 20 documents, read in advance. The result is for the free rules, which were tuned on the same set. The mode with Claude has not been measured yet.</p>
-  </div>
-  <ol class="flow" aria-label="How Invoice Processing works">
-    <li><b>PDF, photo, email</b><span>photos are straightened</span></li>
-    <li><b>Tesseract OCR</b><span>text and its quality</span></li>
-    <li><b>LLM + checks in code</b><span>sums, VAT, evidence</span></li>
-    <li><b>FastAPI, Vue</b><span>review, CSV, Google Sheets</span></li>
-  </ol>
-</article>
-
-<article id="job-market-analytics">
-  <a class="shot" href="https://serdev43-ai.github.io/job-market-analytics/"><img src="img/job-market-analytics.webp" width="1280" height="720" loading="lazy" alt="Dashboard with demand for skills, directions and pay in IT job postings"></a>
-  <div>
-    <h3>Job Market Analytics</h3>
-    <p>Every morning a pipeline collects IT job postings, lets an LLM read them and turns free text into numbers: skills in demand, growing directions and pay by level.</p>
-    <ul class="points">
-      <li>The model has to prove its answer: a skill or salary that is not in the text is removed. The same text is never paid for twice.</li>
-      <li>On 24 postings with traps the free rules got 80.8% of fields right, against 99.3% on ordinary ones. That gap is the reason to use an LLM.</li>
-    </ul>
-    <div class="links">
-      <a class="main" href="https://serdev43-ai.github.io/job-market-analytics/" aria-label="Live demo of Job Market Analytics">Live demo</a>
-      <a href="https://github.com/serdev43-ai/job-market-analytics" aria-label="Code of Job Market Analytics on GitHub">Code</a>
-    </div>
-    <p class="note">The demo shows one run on 1,286 fictional postings in the format of the real APIs. The mode with Claude has not been measured yet.</p>
-  </div>
-  <ol class="flow" aria-label="How Job Market Analytics works">
-    <li><b>Three job APIs</b><span>loaded with dlt</span></li>
-    <li><b>dbt</b><span>one format, no duplicates</span></li>
-    <li><b>LLM + JSON schema</b><span>only new texts, cached</span></li>
-    <li><b>Dagster, Vue</b><span>checks, alerts, dashboard</span></li>
-  </ol>
-</article>
-
 <article id="support-agent">
   <a class="shot" href="https://serdev43-ai.github.io/support-agent/"><img src="img/support-agent.webp" width="1280" height="720" loading="lazy" alt="A demo shop with the support chat open: an answer with a link to its source and an order status"></a>
   <div>
@@ -297,12 +179,87 @@ footer p { margin: 0; }
     <li><b>Fastify, Vue</b><span>answer or an operator</span></li>
   </ol>
 </article>
+<article id="invoice-processing">
+  <a class="shot" href="https://serdev43-ai.github.io/invoice-processing/"><img src="img/invoice-processing.webp" width="1280" height="720" loading="lazy" alt="Review screen: the invoice on the left, extracted fields and checks on the right"></a>
+  <div>
+    <h3>Invoice Processing</h3>
+    <p>An invoice arrives as a PDF, a phone photo or an email. The service reads it, checks the arithmetic and asks a person only where something is doubtful.</p>
+    <ul class="points">
+      <li>Confidence comes from facts, not from the model: is the value in the document, how well was it read, do the sums agree.</li>
+      <li>On 20 synthetic documents 98.4% of values were right, and no document with a wrong value was marked as ready.</li>
+    </ul>
+    <div class="links">
+      <a class="main" href="https://serdev43-ai.github.io/invoice-processing/" aria-label="Live demo of Invoice Processing">Live demo</a>
+      <a href="https://github.com/serdev43-ai/invoice-processing" aria-label="Code of Invoice Processing on GitHub">Code</a>
+    </div>
+    <p class="note">The demo shows the same 20 documents, read in advance. The result is for the free rules, which were tuned on the same set. The mode with Claude has not been measured yet.</p>
+  </div>
+  <ol class="flow" aria-label="How Invoice Processing works">
+    <li><b>PDF, photo, email</b><span>photos are straightened</span></li>
+    <li><b>Tesseract OCR</b><span>text and its quality</span></li>
+    <li><b>LLM + checks in code</b><span>sums, VAT, evidence</span></li>
+    <li><b>FastAPI, Vue</b><span>review, CSV, Google Sheets</span></li>
+  </ol>
+</article>
+<article id="jobpulse">
+  <a class="shot" href="https://serdev43-ai.github.io/jobpulse/"><img src="img/jobpulse.webp" width="1280" height="720" alt="jobpulse demo: bar chart of the most requested skills, led by Python with 108 vacancies and SQL with 94"></a>
+  <div>
+    <h3>jobpulse</h3>
+    <p>Which skills do Data and AI employers in Ukraine and EU-remote ask for? jobpulse collects vacancies from five public sources, tracks skills by week and answers questions with links to the original postings.</p>
+    <ul class="points">
+      <li>Search combines full text and vectors, and answers cite the vacancies they use.</li>
+      <li>With the current prompt, a local 7B model got statistics right in only 5 of 10 test questions. Code now checks its percentages against the database and replaces a wrong answer.</li>
+    </ul>
+    <div class="links">
+      <a class="main" href="https://serdev43-ai.github.io/jobpulse/" aria-label="Live demo of jobpulse">Live demo</a>
+      <a href="https://github.com/serdev43-ai/jobpulse" aria-label="Code of jobpulse on GitHub">Code</a>
+    </div>
+    <p class="note">The demo is a snapshot of 147 vacancies from 23 December 2026 with recorded answers.</p>
+  </div>
+  <ol class="flow" aria-label="How data moves through jobpulse">
+    <li><b>RSS and job-board APIs</b><span>loaded with dlt</span></li>
+    <li><b>Postgres + pgvector</b><span>one store for all of it</span></li>
+    <li><b>dbt</b><span>tested marts, run by Dagster</span></li>
+    <li><b>FastAPI, MCP, React</b><span>search, trends, answers</span></li>
+  </ol>
+</article>
+<section class="block" id="how">
+  <h2>How I add AI to your product</h2>
+  <ol class="flow steps">
+    <li><b>1. Find the manual task</b><span>sorting requests, retyping documents, repeated answers</span></li>
+    <li><b>2. Baseline first</b><span>simple rules and a set of real examples to check against</span></li>
+    <li><b>3. Add the LLM</b><span>a strict schema, every answer checked in code</span></li>
+    <li><b>4. Make it safe to run</b><span>fallback, monitoring, a cost limit, a person for doubtful cases</span></li>
+  </ol>
+</section>
 
+<section class="block" id="commercial">
+  <h2>Commercial work</h2>
+  <p>Nine years of client and product work. More on my <a href="https://sergfront.github.io">earlier portfolio</a>.</p>
+  <ul class="work">
+    <li><b>Manufacturing ERP (React, TypeScript, AG Grid)</b><span>price-list subsystem, ~40 grid screens with real-time updates, ~500 unit and ~990 Playwright tests</span></li>
+    <li><b>CRM Dialllog (Vue 3)</b><span>UI kit of 125 components, calendar and mail integration, Kanban load cut from ~1 min to ~20 s</span></li>
+    <li><b>Gadget buyback e-commerce (Laravel, PHP 8)</b><span>server-side checkout logic covered by 203 PHPUnit tests</span></li>
+    <li><b>Vodafone Ukraine careers portal</b><span>built from scratch, from markup to integrations (career.vodafone.ua)</span></li>
+    <li><b>Vodafone, Vodafone Pay, Raiffeisen Bank, Oberig</b><span>up to 4 client projects in parallel</span></li>
+    <li><b>Civil Voices online museum</b><span>interactive exhibition with custom JS and Canvas animations</span></li>
+  </ul>
+</section>
+
+<section class="block" id="agents">
+  <h2>How I work with AI agents</h2>
+  <p>I use my own Claude Code agents every day: a dev agent writes code, a QA agent reviews each commit and runs browser scenarios in Playwright, and I do the final review. I designed every project on this page and I own every line. The agents are why these projects were built in weeks, not months. I used the same setup at my last job.</p>
+</section>
+
+<div class="group" id="infra-data">
+  <h2>Infrastructure and data</h2>
+  <p>I can also put these services on a server and build data pipelines.</p>
+</div>
 <article id="production-infra">
   <a class="shot" href="https://serdev43-ai.github.io/production-infra/"><img src="img/production-infra.webp" width="1280" height="720" loading="lazy" alt="Grafana dashboard: sites, alerts, memory, requests, versions and verified backups"></a>
   <div>
     <h3>Production Infra</h3>
-    <p>One server that runs the four projects above: HTTPS, releases without downtime, rollback, monitoring, explained alerts and backups that are proven to restore. All of it is code.</p>
+    <p>One server for the four AI automation projects above: HTTPS, releases without downtime, rollback, monitoring, explained alerts and backups that are proven to restore. All of it is code.</p>
     <ul class="points">
       <li>200 switches between versions under load: 23,659 requests, none lost.</li>
       <li>A backup counts only after it has been restored into an empty database and compared table by table.</li>
@@ -320,10 +277,98 @@ footer p { margin: 0; }
     <li><b>Prometheus, Loki, Grafana</b><span>alerts with a probable cause</span></li>
   </ol>
 </article>
+<article id="prozorro-spend-analytics">
+  <a class="shot" href="https://serdev43-ai.github.io/prozorro-spend-analytics/"><img src="img/prozorro.webp" width="1000" height="562" loading="lazy" alt="Prozorro dashboard, Competition page: 2.09 valid bids per lot, 55.8% of lots with a single bid"></a>
+  <div>
+    <h3>Prozorro Spend Analytics</h3>
+    <p>Who buys what from whom in Ukrainian public procurement, and how competitive is it? This batch pipeline turns the Prozorro tender feed into a star schema and a ten-page dashboard.</p>
+    <ul class="points">
+      <li>In the sample, 83.1% of tenders used a non-competitive procedure.</li>
+      <li>The same dbt project runs on DuckDB and BigQuery. All 26 shared tables came out identical.</li>
+    </ul>
+    <div class="links">
+      <a class="main" href="https://serdev43-ai.github.io/prozorro-spend-analytics/" aria-label="Live demo of Prozorro Spend Analytics">Live demo</a>
+      <a href="https://github.com/serdev43-ai/prozorro-spend-analytics" aria-label="Code of Prozorro Spend Analytics on GitHub">Code</a>
+    </div>
+    <p class="note">The data is a 2% sample of tenders modified from 14 November to 19 December 2026.</p>
+  </div>
+  <ol class="flow" aria-label="How data moves through Prozorro Spend Analytics">
+    <li><b>Prozorro and NBU APIs</b><span>run by Airflow</span></li>
+    <li><b>Parquet</b><span>data contracts, quarantine</span></li>
+    <li><b>DuckDB, BigQuery + dbt</b><span>star schema with history</span></li>
+    <li><b>Evidence</b><span>static dashboard</span></li>
+  </ol>
+</article>
+<article id="gha-lakehouse">
+  <a class="shot" href="https://serdev43-ai.github.io/gha-lakehouse/"><img src="img/gha-lakehouse.webp" width="1100" height="619" loading="lazy" alt="gha-lakehouse site, Time to merge page: 54.3% of timed pull requests were merged in under a minute"></a>
+  <div>
+    <h3>gha-lakehouse</h3>
+    <p>Which open-source projects are active, and which depend on one person? A lakehouse on Databricks Free Edition turns GitHub's public event history into tables that answer seven such questions.</p>
+    <ul class="points">
+      <li>One week at a 5% sample is 1,098,991 events, with the same count in every layer and all 61 blocking checks passed.</li>
+      <li>Five failure drills can be repeated with one command. Recovery from a bad deploy took 124 seconds.</li>
+    </ul>
+    <div class="links">
+      <a class="main" href="https://serdev43-ai.github.io/gha-lakehouse/" aria-label="Live demo of gha-lakehouse">Live demo</a>
+      <a href="https://github.com/serdev43-ai/gha-lakehouse" aria-label="Code of gha-lakehouse on GitHub">Code</a>
+    </div>
+    <p class="note">The demo shows two full days, 13 and 14 January 2026: 7.06 million events.</p>
+  </div>
+  <ol class="flow" aria-label="How data moves through gha-lakehouse">
+    <li><b>GH Archive</b><span>hourly event files</span></li>
+    <li><b>Auto Loader, Delta Lake</b><span>bronze and silver</span></li>
+    <li><b>PySpark</b><span>gold star schema, quality gates</span></li>
+    <li><b>Databricks, React</b><span>dashboard and static site</span></li>
+  </ol>
+</article>
+<article id="crypto-streaming-lakehouse">
+  <a class="shot" href="https://github.com/serdev43-ai/crypto-streaming-lakehouse/blob/main/docs/images/demo.gif"><img src="img/crypto-streaming-lakehouse.webp" width="1280" height="720" loading="lazy" alt="Grafana dashboard with live Bitcoin trades: last price, spread, trades per minute and one-minute candles"></a>
+  <div>
+    <h3>Crypto Streaming Lakehouse</h3>
+    <p>What is the market doing right now, and can the numbers be trusted after a crash? Live Binance trades and quotes for 15 pairs go through Kafka-compatible Redpanda and Spark into Iceberg and ClickHouse.</p>
+    <ul class="points">
+      <li>After the daily backfill, all 21,600 one-minute candles of a day equal Binance's official ones. Checked for three days in a row.</li>
+      <li>Spark was killed in the middle of a batch. It resumed from its checkpoints, and none of the 45,444 trades checked was lost or doubled.</li>
+    </ul>
+    <div class="links">
+      <a class="main" href="https://github.com/serdev43-ai/crypto-streaming-lakehouse/blob/main/docs/images/demo.gif" aria-label="Recording of Crypto Streaming Lakehouse">Recording</a>
+      <a href="https://github.com/serdev43-ai/crypto-streaming-lakehouse" aria-label="Code of Crypto Streaming Lakehouse on GitHub">Code</a>
+    </div>
+    <p class="note">There is no live demo, because the pipeline runs in Docker on a laptop. The recording shows live data, five times faster than real time.</p>
+  </div>
+  <ol class="flow" aria-label="How data moves through Crypto Streaming Lakehouse">
+    <li><b>Binance WebSocket</b><span>gaps are detected</span></li>
+    <li><b>Redpanda</b><span>Avro schemas, dead-letter topic</span></li>
+    <li><b>Spark, Iceberg</b><span>bronze, silver, gold</span></li>
+    <li><b>ClickHouse, Grafana</b><span>live dashboards, alerts</span></li>
+  </ol>
+</article>
+<article id="job-market-analytics">
+  <a class="shot" href="https://serdev43-ai.github.io/job-market-analytics/"><img src="img/job-market-analytics.webp" width="1280" height="720" loading="lazy" alt="Dashboard with demand for skills, directions and pay in IT job postings"></a>
+  <div>
+    <h3>Job Market Analytics</h3>
+    <p>Every morning a pipeline collects IT job postings, lets an LLM read them and turns free text into numbers: skills in demand, growing directions and pay by level.</p>
+    <ul class="points">
+      <li>The model has to prove its answer: a skill or salary that is not in the text is removed. The same text is never paid for twice.</li>
+      <li>On 24 postings with traps the free rules got 80.8% of fields right, against 99.3% on ordinary ones. That gap is the reason to use an LLM.</li>
+    </ul>
+    <div class="links">
+      <a class="main" href="https://serdev43-ai.github.io/job-market-analytics/" aria-label="Live demo of Job Market Analytics">Live demo</a>
+      <a href="https://github.com/serdev43-ai/job-market-analytics" aria-label="Code of Job Market Analytics on GitHub">Code</a>
+    </div>
+    <p class="note">The demo shows one run on 1,286 fictional postings in the format of the real APIs. The mode with Claude has not been measured yet.</p>
+  </div>
+  <ol class="flow" aria-label="How Job Market Analytics works">
+    <li><b>Three job APIs</b><span>loaded with dlt</span></li>
+    <li><b>dbt</b><span>one format, no duplicates</span></li>
+    <li><b>LLM + JSON schema</b><span>only new texts, cached</span></li>
+    <li><b>Dagster, Vue</b><span>checks, alerts, dashboard</span></li>
+  </ol>
+</article>
 </main>
 
 <footer>
-  <p>More on <a href="https://github.com/serdev43-ai">GitHub</a>.</p>
+  <p>Serhii Antoniuk · <a href="https://t.me/serhiy_fr_99">Telegram</a> · <a href="mailto:sergefrontend@gmail.com">sergefrontend@gmail.com</a> · <a href="https://www.linkedin.com/in/serhii-antoniuk-05b8b0171">LinkedIn</a> · <a href="https://github.com/serdev43-ai">GitHub</a> · <a href="cv/Antoniuk_Serhii_Fullstack_CV_EN.pdf">CV</a></p>
 </footer>
 </div>
 </body>
